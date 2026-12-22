@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111526"><meta name="description" content="一人旅する勇者と進めるRPGミッション管理アプリ">
+<title>PIXEL ODYSSEY - 勇者の旅路</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><div><div class="eyebrow">THE SOLO HERO CHRONICLE</div><h1>PIXEL ODYSSEY</h1></div><div class="top-stats"><span id="levelLabel">LV 1</span><span id="xpLabel">0 / 100 XP</span></div></header>
+<main>
+<section class="world panel">
+ <div class="world-head"><div><div class="eyebrow" id="regionName">STARTER PLAINS</div><h2 id="regionTitle">はじまりの草原</h2></div><div class="world-meta"><span id="weatherLabel">ADVENTURE LOG</span><span id="dayLabel"></span></div></div>
+ <div class="scene" id="scene">
+  <div class="parallax sky"></div><div class="sun"></div><div class="mountains"></div><div class="far-hills"></div><div class="ground"></div><div class="path"></div>
+  <div class="pixel-hero walk" id="hero"><canvas id="heroCanvas" width="64" height="80" aria-label="装備を反映した勇者のドット絵"></canvas></div>
+  <div class="enemy-wrap" id="enemyWrap"><canvas id="enemyCanvas" width="64" height="64" aria-label="モンスターのドット絵"></canvas><div class="enemy-name" id="enemyName">スライム</div><div class="hpbar"><i id="enemyHp"></i></div><small id="enemyHpText">HP 3 / 3</small></div>
+  <div class="damage" id="damage"></div><div class="flash" id="flash"></div><div class="boss-title" id="bossTitle"></div>
+  <div class="scene-caption"><span id="journeyText">旅を始めよう</span><span id="killCount">討伐 0</span></div>
+ </div>
+ <div class="hero-strip"><div class="hero-identity"><strong id="heroName">旅の勇者</strong><span id="jobLabel">職業：ビギナー</span><span id="gearLabel">装備：木の剣 / 旅人の服</span></div><div class="hero-bars"><div class="barline"><label>HP</label><div class="bar"><i id="heroHp"></i></div><b id="heroHpText">100/100</b></div><div class="barline"><label>EXP</label><div class="bar xp"><i id="xpBar"></i></div><b id="xpMini">0%</b></div></div></div>
+</section>
+<section class="task-area panel">
+ <div class="section-head"><div><div class="eyebrow">DAILY QUEST BOARD</div><h2>本日のミッション</h2></div><div class="date-nav"><button id="prevDay" aria-label="前の日">‹</button><input type="date" id="selectedDay"><button id="nextDay" aria-label="次の日">›</button></div></div>
+ <div class="daily-progress"><div><strong id="progressText">0 / 0 完了</strong><span id="comboText">連続コンボ 0日</span></div><div class="bar"><i id="dailyBar"></i></div></div>
+ <div id="taskList" class="task-list"></div>
+ <div class="empty-hint" id="emptyHint">ミッションを登録して、今日の冒険を始めよう。</div>
+ <div class="task-actions"><button class="primary" id="addTaskBtn">＋ ミッションを追加</button><button class="secondary" id="templateToggle">保存テンプレート</button></div>
+ <div class="template-panel hidden" id="templatePanel"><div class="subhead">ワンタップで追加</div><div id="templateList"></div></div>
+ <form id="taskForm" class="task-form hidden">
+  <div class="subhead" id="formTitle">新しいミッション</div>
+  <label>ミッション名<input id="taskTitle" maxlength="70" required placeholder="例：朝の散歩をする"></label>
+  <label>メモ（任意）<input id="taskNote" maxlength="120" placeholder="達成条件など"></label>
+  <div class="date-pick-area"><label>設定する日</label><div class="date-add"><input type="date" id="multiDate"><button type="button" class="secondary" id="addDate">日付を追加</button></div><div id="dateChips" class="date-chips"></div><small>日付を選んで「日付を追加」。複数日をまとめて登録できます。</small></div>
+  <div class="form-row"><label>リマインダー時刻<input type="time" id="reminderTime" value="19:00"></label><label>経験値<select id="taskXp"><option value="10">通常 +10 XP</option><option value="20">重要 +20 XP</option><option value="30">大事な挑戦 +30 XP</option></select></label></div>
+  <div class="form-buttons"><button type="submit" class="primary">ミッションを登録</button><button type="button" id="cancelTask" class="secondary">キャンセル</button></div>
+ </form>
+</section>
+<section class="lower-grid">
+ <section class="panel compact"><div class="section-head"><div><div class="eyebrow">HERO'S GUILD</div><h2>勇者の成長</h2></div></div><p class="muted">職業は自分の成長に合わせていつでも任意で変更できます。</p><label class="field-label">現在の職業<select id="jobSelect"><option>ビギナー</option><option>リーダー</option><option>マネージャー</option><option>オーナー</option></select></label><div class="job-preview" id="jobPreview"></div><div class="subhead">冒険実績</div><div class="achievement-grid"><div><b id="monthDone">0</b><small>今月の達成</small></div><div><b id="yearDone">0</b><small>今年の達成</small></div><div><b id="totalKills">0</b><small>討伐数</small></div><div><b id="bossKills">0</b><small>ボス討伐</small></div></div></section>
+ <section class="panel compact"><div class="section-head"><div><div class="eyebrow">TREASURE & CODEX</div><h2>装備と図鑑</h2></div></div><div class="equipment" id="equipment"></div><div class="subhead">所持装備 <span id="gearCount">0 / 300</span></div><div id="inventory" class="inventory"></div><div class="subhead">モンスター図鑑 <span id="codexCount">0 / 300</span></div><div class="codex-top"><span id="codexHint">未発見の魔物が眠っている</span><button id="openCodex" class="secondary">図鑑を開く</button></div></section>
+</section>
+<section class="panel map-panel"><div class="section-head"><div><div class="eyebrow">THE WORLD MAP</div><h2>冒険マップ</h2></div><span class="muted">討伐を重ねて新天地へ</span></div><div id="regionList" class="region-list"></div></section>
+</main>
+<footer>PIXEL ODYSSEY <span>YOUR QUEST. YOUR LEGEND.</span></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal hidden" id="codexModal"><div class="modal-card"><div class="section-head"><h2>モンスター図鑑</h2><button id="closeCodex" class="secondary">閉じる</button></div><input id="codexSearch" placeholder="名前で検索"><div id="codexEntries" class="codex-entries"></div></div></div>
+<script src="app.js"></script>
+</body></html>
